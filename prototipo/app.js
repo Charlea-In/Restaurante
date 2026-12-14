@@ -486,6 +486,7 @@
               ${badge(latest.status)}
             </div>
             ${tracker(latest)}
+            ${latest.note ? `<p class="small" style="color:var(--warning);margin-top:12px">Tu nota: ${esc(latest.note)}</p>` : ''}
             <div class="row" style="margin-top:18px">
               <button class="btn btn-subtle btn-sm" data-action="toast" data-msg="Un mesero va en camino">Llamar al mesero</button>
               ${latest.status === 'served'
@@ -610,6 +611,7 @@
           ${ready.map(it => `<li><div><span class="n">${it.qty}×</span>${esc(it.name)}</div><span class="badge" data-tone="ready">Listo</span></li>`).join('')}
           ${o.items.filter(i => i.status !== 'ready').map(it => `<li><div class="muted"><span class="n">${it.qty}×</span>${esc(it.name)}</div><span class="small muted">en cocina</span></li>`).join('')}
         </ul>
+        ${o.note ? `<p class="small" style="color:var(--warning);margin-top:8px">Nota: ${esc(o.note)}</p>` : ''}
         <div class="pending-foot">
           <button class="btn btn-primary btn-sm" data-action="serve-order" data-id="${o.id}">Servir en mesa</button>
         </div>
@@ -701,6 +703,7 @@
           <div><span class="ticket-num">#${o.number}</span><span class="ticket-table">Mesa ${o.table}</span></div>
           <span class="ticket-time" data-since="${ref}" data-level="">00:00</span>
         </header>
+        ${o.note ? `<div class="ticket-note">Nota del pedido: ${esc(o.note)}</div>` : ''}
         <ul class="ticket-items">
           ${o.items.map((it, i) => `
             <li class="${it.status === 'ready' ? 'done' : ''}">
@@ -708,7 +711,7 @@
               <div>
                 <strong>${esc(it.name)}</strong>
                 ${it.mods && it.mods.length ? `<small>${it.mods.map(m => esc(m.name)).join(' · ')}</small>` : ''}
-                ${it.note ? `<small>${esc(it.note)}</small>` : ''}
+                ${it.note ? `<small class="item-note">${esc(it.note)}</small>` : ''}
               </div>
               ${it.status === 'ready'
                 ? `<span class="small" style="color:var(--success)">✓</span>`
@@ -1026,8 +1029,9 @@
               <strong>#${o.number}</strong>${badge(o.status)}
             </div>
             <ul class="order-lines">
-              ${o.items.map(it => `<li><div><span class="n">${it.qty}×</span>${esc(it.name)}</div><span class="small muted">${money((it.price + (it.mods || []).reduce((a, m) => a + m.delta, 0)) * it.qty)}</span></li>`).join('')}
+              ${o.items.map(it => `<li><div><span class="n">${it.qty}×</span>${esc(it.name)}${it.note ? `<span class="note">Nota: ${esc(it.note)}</span>` : ''}</div><span class="small muted">${money((it.price + (it.mods || []).reduce((a, m) => a + m.delta, 0)) * it.qty)}</span></li>`).join('')}
             </ul>
+            ${o.note ? `<p class="small" style="color:var(--warning);margin-top:8px">Nota del pedido: ${esc(o.note)}</p>` : ''}
           </div>`).join('') : `<p class="small muted">Sin pedidos activos.</p>`}
       </div>
       <div class="sheet-foot">
