@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Casa Lucía · Prototipo</title>
+  <meta name="description" content="Prototipo navegable del sistema de restaurante: cliente, mesero, cocina y administración." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="demo-bar">
+    <div class="demo-brand">
+      <span class="demo-dot" aria-hidden="true"></span>
+      <strong>Casa Lucía</strong>
+      <span class="demo-tag">prototipo</span>
+    </div>
+
+    <nav class="demo-nav" aria-label="Sistemas">
+      <a href="#/" data-nav="public">Público</a>
+      <a href="#/mesa/7" data-nav="customer">Cliente</a>
+      <a href="#/mesero" data-nav="waiter">Mesero</a>
+      <a href="#/cocina" data-nav="kitchen">Cocina</a>
+      <a href="#/admin" data-nav="admin">Admin</a>
+    </nav>
+
+    <div class="demo-actions">
+      <div class="theme-switch" role="group" aria-label="Tema">
+        <button type="button" data-action="theme" data-theme="light">Claro</button>
+        <button type="button" data-action="theme" data-theme="dark">Oscuro</button>
+        <button type="button" data-action="theme" data-theme="kitchen">Cocina</button>
+      </div>
+      <button type="button" class="icon-btn" data-action="reset" aria-label="Reiniciar demo" title="Reiniciar demo">↺</button>
+    </div>
+  </header>
+
+  <main id="app" data-theme="light"></main>
+
+  <div id="sheet-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
