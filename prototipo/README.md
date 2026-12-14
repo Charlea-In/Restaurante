@@ -14,6 +14,8 @@ python -m http.server 8099
 
 y visita <http://127.0.0.1:8099/>.
 
+También puede publicarse en GitHub Pages: el workflow `.github/workflows/pages.yml` despliega esta carpeta en cada push. Solo hay que activarlo una vez en **Settings → Pages → Source: GitHub Actions**.
+
 ## Rutas
 
 | Ruta | Sistema |
